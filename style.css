@@ -8,7 +8,16 @@
 
 .nes {
     display: grid;
-    grid-template: 1fr 11fr 1fr 1fr 1fr 1fr / 1fr 1fr 1fr 4fr 10fr 1fr 1fr 1fr;
+    aspect-ratio: 5/4;
+    grid-template: 1fr 10fr 1fr 1fr 1fr 1fr / 0.25fr 0.3fr 0.25fr 1fr 3fr 0.25fr 0.3fr 0.25fr;
+}
+.nes-container {
+    max-width: 600px; 
+    /* fill 90% of its parent width */
+    width: 90%; 
+    border: 3px solid black;
+    margin: 10px;
+    padding: 10px;
 }
 
 .left-notch-left{
@@ -38,11 +47,21 @@
     border-radius: 0px 0px 10px 10px;
 }
 
-.cover-image{
+.cover-image img {
+    max-width: 100%; 
+    max-height: 100%;
+    object-fit: contain; 
+}
+
+.cover-image {
     background-color: grey;
-    padding: 0px 10px;
+    padding: 0 0 0 0.5em;
     grid-area: 1 / 5 / 3 / 6;
     border-top: 2px solid black;
+
+    display: flex;
+    justify-content: center; 
+    align-items: center;       
 }
 .right-notch-left{
     grid-area: 1 / 6 / 2 / 7;
@@ -65,9 +84,21 @@
     background-color: grey;
     grid-area: 2 / 1 / 5 / 4;
     border-left: 2px solid black;
+    border-bottom: 2px solid black;
 }
 .grip-extend{
-    background-image: repeat(2, linear-gradient(0deg, rgb(83, 83, 83) 25%, rgb(128, 128, 128) 25%, rgb(128, 128, 128) 50%, rgb(83, 83, 83) 50%, rgb(83, 83, 83) 75%, rgb(128, 128, 128) 75%, rgb(128, 128, 128) 100%));
+    /* Direction is 0deg (bottom to top) */
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgb(83, 83, 83) 0px,         /* Dark Stripe: 0px to 10px */
+        rgb(83, 83, 83) 10px,
+        rgb(128, 128, 128) 10px,     /* Light Stripe: 10px to 20px */
+        rgb(128, 128, 128) 20px,
+        rgb(83, 83, 83) 20px,        /* Dark Stripe: 20px to 30px */
+        rgb(83, 83, 83) 30px,
+        rgb(128, 128, 128) 30px,     /* Light Stripe: 30px to 40px */
+        rgb(128, 128, 128) 40px      /* The pattern length is 40px */
+    );
     grid-area: 2 / 4 / 7 / 5;
     border: 2px solid black;
     margin-top: -5px;
@@ -76,42 +107,50 @@
     background-color: grey;
     grid-area: 2 / 6 / 5 / 9;
     border-right: 2px solid black;
+    border-bottom: 2px solid black;
 }
 
 
 .arrow {
     background-color: grey;
     grid-area: 3 / 5 / 6 / 6;
-    padding-top:3px;
+    padding: 10px 20px;     
 }
 
 .arrow svg {
-    display: grid;
     background-color: grey;
+    display: block; 
+    
     rotate: 180deg;
+    
+    max-width: 100%;
+    max-height: 100%;
+    
+    object-fit: contain;
 }
 
 .left-bottom-side{
     background-color: grey;
     grid-area: 5 / 2 / 7 / 4;
+    border-top: 2px solid grey;
     border-bottom: 2px solid black;
     border-left: 2px solid black;
+    margin-top:-2px;
 }
 .bottom-grip{
-    background-image: linear-gradient(0deg, rgb(83, 83, 83) 25%, rgb(128, 128, 128) 25%, rgb(128, 128, 128) 50%, rgb(83, 83, 83) 50%, rgb(83, 83, 83) 75%, rgb(128, 128, 128) 75%, rgb(128, 128, 128) 100%);
+    background-color: grey;
     grid-area: 6 / 4 / 7 / 5;
     border: 2px solid black;
+    border-radius: 10px 10px 0px 0px;
 }
 .right-bottom-side{
     background-color: grey;
     grid-area: 5 / 5 / 7 / 8;
     border-bottom: 2px solid black;
     border-right: 2px solid black;
+    border-top: 2px solid grey;
+    margin-top:-2px;
 }
-
-
-
-
 
 /* --------------------------------------
  * (type) CARTRIDGE 
